@@ -192,19 +192,6 @@
     </div>
 
     <div class="list-head">
-      <span>🎵 Música / vibe:</span>
-      <span style="color:var(--accent)">6 opções</span>
-    </div>
-    <div class="chips" data-grupo="vibe">
-      <span class="chip" data-valor="Sertanejo 🤠">🤠 Sertanejo</span>
-      <span class="chip" data-valor="MPB 🎸">🎸 MPB</span>
-      <span class="chip" data-valor="Pop 🎤">🎤 Pop</span>
-      <span class="chip" data-valor="Rock 🎸">🎸 Rock</span>
-      <span class="chip" data-valor="Lo-fi 🎧">🎧 Lo-fi</span>
-      <span class="chip" data-valor="Surpresa sua ✨">✨ Surpresa sua</span>
-    </div>
-
-    <div class="list-head">
       <span>📍 Local:</span>
       <span style="color:var(--accent)">5 opções</span>
     </div>
@@ -224,7 +211,6 @@
     <div>
       <div class="row"><span style="color:var(--muted)">❤️ Status</span><strong>Saída confirmada</strong></div>
       <div class="row"><span style="color:var(--muted)">🎬 Rolê</span><strong id="resumo-encontro">—</strong></div>
-      <div class="row"><span style="color:var(--muted)">🎵 Música/vibe</span><strong id="resumo-vibe">—</strong></div>
       <div class="row"><span style="color:var(--muted)">📍 Local</span><strong id="resumo-local">—</strong></div>
       <div class="row"><span style="color:var(--muted)">📅 Quando</span><strong id="resumo-quando">—</strong></div>
       <div class="row"><span style="color:var(--muted)">✨ Companhia</span><strong>Nota 10/10</strong></div>
@@ -245,7 +231,7 @@
       <span style="color:var(--muted)">(Spoiler: eu já estava contando com esse sim 😊)</span>
     </div>
 
-    <p id="erro" class="erro" style="margin-top:0.9rem;">Escolhe o rolê, a vibe, o local, o dia e o horário ❤️</p>
+    <p id="erro" class="erro" style="margin-top:0.9rem;">Escolhe o rolê, o local, o dia e o horário ❤️</p>
     <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
 
     <button id="back" type="button" class="btn-back">← Voltar para a pergunta</button>
@@ -338,14 +324,13 @@
       step1.classList.remove('hidden');
     });
 
-    let escolha = '', vibe = '', local = '';
+    let escolha = '', local = '';
     const dia = document.getElementById('dia');
     const hora = document.getElementById('hora');
     const erro = document.getElementById('erro');
     const zap = document.getElementById('zap');
     const resumoEncontro = document.getElementById('resumo-encontro');
     const resumoQuando = document.getElementById('resumo-quando');
-    const resumoVibe = document.getElementById('resumo-vibe');
     const resumoLocal = document.getElementById('resumo-local');
 
     function hojeISO() {
@@ -363,7 +348,6 @@
         if (!isNaN(quandoHoje) && quandoHoje <= new Date()) return 'Esse horário de hoje já passou ⏰ Escolhe um horário mais tarde ❤️';
       }
       if (!escolha) return 'Escolhe o rolê primeiro ❤️';
-      if (!vibe) return 'Escolhe a música/vibe do rolê 🎵';
       if (!local) return 'Escolhe o local 📍';
       if (!dia.value || !hora.value) return 'Escolhe o dia e o horário 📅';
       const quandoDate = new Date(dia.value + 'T' + hora.value);
@@ -375,13 +359,12 @@
     function linkZap() {
       const data = dia.value.split('-').reverse().join('/');
       return 'https://wa.me/5585982110490?text=' +
-        encodeURIComponent('Ela disse SIM pra sair! Rolê: ' + escolha + ' | Música/vibe: ' + vibe + ' | Local: ' + local + ' | Dia: ' + data + ' às ' + hora.value);
+        encodeURIComponent('Ela disse SIM pra sair! Rolê: ' + escolha + ' | Local: ' + local + ' | Dia: ' + data + ' às ' + hora.value);
     }
 
     function atualizar() {
       dia.min = hojeISO();
       resumoEncontro.textContent = escolha || '—';
-      resumoVibe.textContent = vibe || '—';
       resumoLocal.textContent = local || '—';
       let quando = '—';
       if (dia.value) {
@@ -418,8 +401,7 @@
         chip.addEventListener('click', function () {
           grupo.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('marcada'); });
           chip.classList.add('marcada');
-          if (grupo.dataset.grupo === 'vibe') vibe = chip.dataset.valor;
-          else local = chip.dataset.valor;
+          local = chip.dataset.valor;
           atualizar();
         });
       });
